@@ -98,8 +98,16 @@ body:has(#trailers:not([hidden])):after{opacity:0}
 @media (max-width:720px){body:after{opacity:.035}}
 
 /* 7 - Motion opt-out */
+/* 7 - Motion opt-out */
 @media (prefers-reduced-motion:reduce){
   #name span,.videos section,.videos .frame:after,#cast:not([hidden]),#trailers:not([hidden]),body:after,h1.anim:after{animation:none!important}
   .card img,.card:after,.selector button,nav a:after,header img{transition:none!important}
 }
+
+/* 8 - Name fitting. Letters are inline-block spans, so the word must never
+   break between letters; the clamp is scaled by --fit (set from JS) only when a
+   long name would overflow the article column. */
+#name{white-space:nowrap}
+@media (min-width:721px){#name{font-size:calc(clamp(4rem,6.9vw,8rem) * var(--fit,1))}}
+@media (max-width:720px){#name{font-size:calc(3.5rem * var(--fit,1))}}
 

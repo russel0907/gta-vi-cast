@@ -25,6 +25,17 @@ function setName(text) {
   h.classList.remove('anim');
   void h.offsetWidth;
   h.classList.add('anim');
+  fitName();
+}
+function fitName() {
+  const h = el('name');
+  if (!h) return;
+  h.style.removeProperty('--fit');
+  const box = h.closest('article') || h.parentElement;
+  const cs = getComputedStyle(box);
+  const avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const width = h.scrollWidth;
+  if (avail > 0 && width > avail + 0.5) h.style.setProperty('--fit', (avail / width).toFixed(4));
 }
 const tiles = cast.map(([slug,name]) => {
   const a=document.createElement('a');
@@ -99,4 +110,6 @@ addEventListener('keydown',e=>{
    move(step);
  }
 });
+let fitFrame;
+addEventListener('resize',()=>{cancelAnimationFrame(fitFrame);fitFrame=requestAnimationFrame(fitName)});
 addEventListener('hashchange',render);render();
