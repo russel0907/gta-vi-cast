@@ -29,7 +29,7 @@ All animation lives in one appended block at the end of `dist/style.css`
 
 | Where            | Effect                                                                                       |
 | ---------------- | -------------------------------------------------------------------------------------------- |
-| portrait         | 350 ms crossfade between characters, slow Ken Burns drift, mouse parallax                     |
+| portrait         | deliberately static — no drift, scale or parallax, so the art never enlarges                    |
 | name             | per-letter stagger reveal + coral bar wipe                                                    |
 | role / bio / count | staggered fade-up via the Web Animations API                                                |
 | roster           | hover + press scale, animated current underline, edge fade, scroll snap                       |

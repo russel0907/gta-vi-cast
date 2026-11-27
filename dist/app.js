@@ -62,7 +62,7 @@ async function render(){
   el('cast').hidden=trailers;el('trailers').hidden=!trailers;
   el('castLink').toggleAttribute('aria-current',!trailers);
   el('trailerLink').toggleAttribute('aria-current',trailers);
-  if(trailers){document.title='Trailers · GTA VI';resetParallax();showVideos();return;}
+  if(trailers){document.title='Trailers · GTA VI';showVideos();return;}
   document.querySelector('.videos').replaceChildren();
   index=Math.max(0,cast.findIndex(c=>'#cast/'+c[0]===location.hash));
   const [slug,name,role,...paragraphs]=cast[index];
@@ -87,12 +87,7 @@ async function render(){
   portrait.style.setProperty('--aspect', img.naturalWidth / (img.naturalHeight - edge));
   portrait.style.setProperty('--menu-edge', edge / img.naturalHeight);
   portrait.append(img);
-  const artEl=el('art');
-  const previous=[...artEl.children];
-  if(!motion){artEl.replaceChildren(portrait);return;}
-  artEl.append(portrait);
-  previous.forEach(node=>{node.style.zIndex='2';node.style.transition='opacity .35s ease';node.style.opacity='0'});
-  setTimeout(()=>previous.forEach(node=>node.remove()),400);
+  el('art').replaceChildren(portrait);
 }
 function move(step){location.hash='cast/'+cast[(index+step+cast.length)%cast.length][0]}
 el('prev').onclick=()=>move(-1);el('next').onclick=()=>move(1);
@@ -104,17 +99,4 @@ addEventListener('keydown',e=>{
    move(step);
  }
 });
-const art=el('art');
-const resetParallax=()=>{art.style.setProperty('--px',0);art.style.setProperty('--py',0)};
-if(motion&&matchMedia('(pointer:fine)').matches){
-  addEventListener('pointermove',e=>{
-    if(el('cast').hidden)return;
-    const r=art.getBoundingClientRect();
-    if(!r.width||!r.height)return;
-    art.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));
-    art.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3));
-  },{passive:true});
-  document.addEventListener('mouseleave',resetParallax);
-  addEventListener('blur',resetParallax);
-}
 addEventListener('hashchange',render);render();
